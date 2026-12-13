@@ -42,7 +42,7 @@
 #
 - insert:
     - id: windows-mcp-plugin
-      name: dsh-windows-mcp
+      name: "@marecgents/dsh-windows-mcp"
 
     - id: windows-mcp-bridge
       name: "@deepseek-ai/dsh-mcp-client"

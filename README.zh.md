@@ -18,6 +18,15 @@
 
 **给 [DeepSeek Harness](https://github.com/sandbaseai/deepseek-harness-handbook) 接上 Windows 桌面自动化** —— 让 DSH 的 agent 能"看见"你的屏幕并操作你的电脑。
 
+> **修改版分支 —— `@marecgents/dsh-windows-mcp` 0.2.23。** 本仓库是
+> [`helloHub1212/dsh-windows-mcp`](https://github.com/helloHub1212/dsh-windows-mcp)
+> 的下游分支，面向 **DeepSeek Harness 0.3.0-rc.1**：`package.json` 声明
+> `engines.dsh: ">=0.3.0-rc.1 <0.4.0-0"`，DSH 0.3.x 可安装、0.4 会被拒绝。
+> 上游的宿主半与客户端半代码本来就兼容 0.3.x 的工具注册表，因此本分支只调整
+> 发布身份（包名、bundle 补丁行名、浏览器模块 id）、跟随 scoped 安装目录的
+> profile 探测，以及这两份文档。上游代码仍为 MIT 许可；内部状态名与 profile
+> 补丁标记保持不变。安装：`dsh plugin --profile <profile> add @marecgents/dsh-windows-mcp`。
+
 本插件把 [CursorTouch/Windows-MCP](https://github.com/CursorTouch/Windows-MCP) 接到 DSH 上，做法是**挂载 DSH 本体自带的那座 MCP 客户端桥**：不重新实现协议客户端，也不重复打包 MCP SDK。插件本身是一个 *carrier bundle*（只有补丁、没有自己的服务），agent 能用的一切能力都来自官方那座桥。
 
 ```text
@@ -277,7 +286,7 @@ DSH 插件本质是 loader 补丁，而补丁行**可以挂载位于 Electron `a
 ```yaml
 - insert:
     - id: windows-mcp-plugin
-      name: dsh-windows-mcp                  # lib/index.js：doctor 工具 + 启动审计
+      name: "@marecgents/dsh-windows-mcp"    # lib/index.js：doctor 工具 + 启动审计
     - id: windows-mcp-bridge
       name: "@deepseek-ai/dsh-mcp-client"    # 内置桥，按 Windows-MCP 配置
       disabled: true                          # 出厂禁用，等安装器把 command 指到 exe

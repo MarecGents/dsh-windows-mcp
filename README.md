@@ -18,6 +18,18 @@
 
 **Windows desktop automation for [DeepSeek Harness](https://github.com/sandbaseai/deepseek-harness-handbook)** — lets the DSH agent see your screen and drive your PC.
 
+> **Modified fork — `@marecgents/dsh-windows-mcp` 0.2.23.** This checkout is a
+> downstream fork of
+> [`helloHub1212/dsh-windows-mcp`](https://github.com/helloHub1212/dsh-windows-mcp),
+> retargeted at **DeepSeek Harness 0.3.0-rc.1**: `package.json` declares
+> `engines.dsh: ">=0.3.0-rc.1 <0.4.0-0"`, so DSH 0.3.x admits the bundle and 0.4
+> rejects it. The upstream host and client code already speaks the 0.3.x tool
+> registry, so this fork only changes the published identity (package name, bundle
+> patch row and browser module id), the profile discovery that follows the scoped
+> install directory, and these docs. The upstream code remains MIT-licensed;
+> internal state names and profile patch markers are unchanged. Install it with
+> `dsh plugin --profile <profile> add @marecgents/dsh-windows-mcp`.
+
 This plugin connects [CursorTouch/Windows-MCP](https://github.com/CursorTouch/Windows-MCP) to DSH by mounting one loader row against the **MCP client bridge that already ships inside DeepSeek Harness**. There is no reimplemented protocol client and no second copy of the MCP SDK: the plugin is a *carrier bundle*, and everything you can do comes from the official bridge.
 
 ```text
@@ -341,7 +353,7 @@ behind this package:
 ```yaml
 - insert:
     - id: windows-mcp-plugin
-      name: dsh-windows-mcp                  # lib/index.js: doctor tool + startup audit
+      name: "@marecgents/dsh-windows-mcp"    # lib/index.js: doctor tool + startup audit
     - id: windows-mcp-bridge
       name: "@deepseek-ai/dsh-mcp-client"    # in-box bridge, configured for Windows-MCP
       disabled: true                          # inert until an install points it at an exe

@@ -4,6 +4,37 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.23] - 2026-12-13
+
+Modified fork of `dsh-windows-mcp`, retargeted at **DeepSeek Harness 0.3.0-rc.1**
+as `@marecgents/dsh-windows-mcp`. No tool-gating semantics changed.
+
+### Changed
+
+- **Published identity is scoped.** `package.json` is now
+  `@marecgents/dsh-windows-mcp` at `0.2.23`, `cordis.patch.yml` mounts that
+  scoped name, and `lib/client.js` registers its browser module under the same
+  package name (DSH 0.3 keys a client entry by package name).
+- **`engines.dsh` added.** `">=0.3.0-rc.1 <0.4.0-0"` admits DSH 0.3.0-rc.1 and
+  later 0.3.x builds, prereleases included, and refuses 0.4 — the version gate
+  now skips an incompatible bundle instead of loading it silently. The Node
+  engine (`>=22`) is unchanged.
+- **Profile discovery follows the scoped install directory.** Settings and the
+  installer look for `node_modules/@marecgents/dsh-windows-mcp` and still accept
+  `node_modules/dsh-windows-mcp`, so an upstream-installed profile keeps working.
+
+### Verified
+
+- DSH 0.3.0-rc.1 in an isolated `DSH_HOME` with the shipped `web` profile:
+  `dsh plugin add` activates the bundle, `--dump-config` shows both rows, a real
+  boot mounts it, and the live `ctx.tools.getAll()` lists `windows_mcp_doctor`
+  and `windows_desktop` (probed in-process). The rc1 registry exposes
+  `getAll`, private `names()` answering `{ restrictable, known }`,
+  `restrict` and `guard`, which the existing probe branches already handle.
+- Internal names stay upstream: `$DSH_HOME/dsh-windows-mcp*`, the
+  `/dsh-windows-mcp/*` routes, and the `# >>> dsh-windows-mcp ...` profile
+  markers are untouched.
+
 ## [0.2.22] - 2026-12-12
 
 ### Fixed

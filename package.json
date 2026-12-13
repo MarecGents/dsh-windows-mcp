@@ -1,6 +1,6 @@
 {
-  "name": "dsh-windows-mcp",
-  "version": "0.2.22",
+  "name": "@marecgents/dsh-windows-mcp",
+  "version": "0.2.23",
   "description": "Windows desktop automation for DeepSeek Harness — plugs CursorTouch/Windows-MCP (screenshot, UI automation, input, clipboard, processes, registry) into DSH through the official MCP client bridge.",
   "license": "MIT",
   "author": "dsh-windows-mcp contributors",
@@ -33,7 +33,8 @@
     "screenshot"
   ],
   "engines": {
-    "node": ">=22"
+    "node": ">=22",
+    "dsh": ">=0.3.0-rc.1 <0.4.0-0"
   },
   "scripts": {
     "test": "node --test \"test/**/*.test.mjs\"",

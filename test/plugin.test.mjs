@@ -34,6 +34,7 @@ import {
   currentProfileDirectory,
   dshHome,
   preferredProfileDirectory,
+  profileDirectories,
   profileFromArgv,
   windowsMcpVersionPin,
   withBridgeOverride,
@@ -58,7 +59,9 @@ try {
  * ------------------------------------------------------------------ */
 
 test("package manifest declares a carrier bundle patch", () => {
-  assert.equal(manifest.name, "dsh-windows-mcp");
+  assert.equal(manifest.name, "@marecgents/dsh-windows-mcp");
+  assert.equal(manifest.version, "0.2.23");
+  assert.match(manifest.engines?.dsh ?? "", /0\.3\.0-rc\.1/u);
   assert.equal(manifest.dsh?.bundle?.patch, "./cordis.patch.yml");
   assert.ok(existsSync(join(packageRoot, "cordis.patch.yml")), "patch file must exist");
   assert.equal(manifest.type, "module");
@@ -70,6 +73,13 @@ test("package manifest declares the web client half", () => {
   assert.equal(manifest.dsh?.client?.platform, "web");
   assert.equal(manifest.exports?.["./client"], "./lib/client.js");
   assert.ok(existsSync(join(packageRoot, "lib", "client.js")));
+});
+
+test("profile discovery accepts the scoped fork install directory", () => {
+  const home = mkdtempSync(join(tmpdir(), "dsh-windows-mcp-scoped-"));
+  const profile = join(home, "profiles", "web");
+  mkdirSync(join(profile, "node_modules", "@marecgents", "dsh-windows-mcp"), { recursive: true });
+  assert.deepEqual(profileDirectories(home), [profile], "a scoped install must still be discovered");
 });
 
 test("every file published by npm is present on disk", () => {
@@ -93,7 +103,7 @@ test("patch mounts exactly the plugin row and the official bridge row", () => {
 
   const [pluginRow, bridgeRow] = insert.insert;
   assert.equal(pluginRow.id, "windows-mcp-plugin");
-  assert.equal(pluginRow.name, "dsh-windows-mcp");
+  assert.equal(pluginRow.name, "@marecgents/dsh-windows-mcp");
   assert.equal(bridgeRow.id, "windows-mcp-bridge");
   assert.equal(bridgeRow.name, "@deepseek-ai/dsh-mcp-client", "must reuse the in-box bridge");
 
@@ -1303,7 +1313,7 @@ function mountPill(exportsObject, extras = {}) {
 
 test("client bundle declares its id, slot and inject list", () => {
   const { spec, exportsObject } = loadClientBundle();
-  assert.equal(spec.id, "dsh-windows-mcp");
+  assert.equal(spec.id, "@marecgents/dsh-windows-mcp");
   assert.equal(typeof exportsObject.apply, "function");
   assert.deepEqual(exportsObject.inject, ["slots"], "only inject the slot service");
   assert.equal(typeof exportsObject.__internals.copy, "function");
